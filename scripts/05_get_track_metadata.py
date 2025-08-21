@@ -88,12 +88,7 @@ def main():
 
         # Collect all unique artist IDs
         all_artist_ids = set()
-        for song in popular_songs:
-            # Assuming artist_name in song_counts.csv is a single artist name for simplicity
-            # If it's comma-separated, we'd need to split it and get IDs for each.
-            # For now, we'll fetch track details first to get artist IDs reliably.
-            pass # We will get artist IDs from the full track object
-
+        
         track_details_map = {}
         # Fetch track details in batches of 50 (sp.tracks supports up to 50 IDs)
         for i in range(0, len(track_ids), 50):
@@ -120,7 +115,7 @@ def main():
         # Write the results to the output CSV
         with open(output_csv_path, 'w', newline='', encoding='utf-8') as f:
             # Define new header keys
-            new_header_keys = ["popularity", "explicit", "duration_ms", "artist_genres"]
+            new_header_keys = ["popularity", "explicit", "duration_ms", "artist_genres", "release_date"]
             # Get header from the first song, as it contains all original fields
             header = list(popular_songs[0].keys()) + new_header_keys
             writer = csv.DictWriter(f, fieldnames=header)
@@ -135,6 +130,12 @@ def main():
                     song_with_metadata['popularity'] = track_detail.get('popularity')
                     song_with_metadata['explicit'] = track_detail.get('explicit')
                     song_with_metadata['duration_ms'] = track_detail.get('duration_ms')
+
+                    # Get release_date from album object
+                    if track_detail.get('album'):
+                        song_with_metadata['release_date'] = track_detail['album'].get('release_date')
+                    else:
+                        song_with_metadata['release_date'] = ''
 
                     # Collect genres for all artists of the track
                     genres_for_track = []

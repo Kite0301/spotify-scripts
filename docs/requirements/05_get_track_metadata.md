@@ -14,4 +14,4 @@
 - 各楽曲のアーティスト情報からジャンルを取得する。アーティスト情報は重複するため、キャッシュしながら効率的に取得する。
 - 取得したメタデータと元のCSVの情報を結合し、`outputs/05_get_track_metadata/popular_songs_with_metadata.csv` という新しいCSVファイルに出力する
 - 出力するCSVのヘッダーは、元のCSVのヘッダー（`artist_name`, `track_name`, `representative_track_id`, `total_occurrence_count`）に加えて、以下のヘッダーを追加したものとする
-  - `popularity`, `explicit`, `duration_ms`, `artist_genres` (カンマ区切り文字列)
+  - `popularity`, `explicit`, `duration_ms`, `artist_genres` (カンマ区切り文字列), `release_date`

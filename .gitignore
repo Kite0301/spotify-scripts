@@ -8,3 +8,5 @@ venv/
 
 # Outputs
 outputs/*
+
+.DS_Store
