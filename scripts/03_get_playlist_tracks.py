@@ -1,4 +1,3 @@
-
 import os
 import csv
 import spotipy
@@ -45,6 +44,10 @@ def main():
     Main function to read playlists from a CSV and fetch their tracks.
     """
     try:
+        # Get total number of playlists for progress tracking
+        with open(input_csv_path, 'r', encoding='utf-8') as infile:
+            total_playlists = sum(1 for row in csv.reader(infile)) - 1 # Subtract header
+
         with open(output_csv_path, 'w', newline='', encoding='utf-8') as outfile:
             writer = csv.writer(outfile)
             writer.writerow(["playlist_id", "playlist_name", "track_id", "track_name", "artist_name", "album_name"])
@@ -60,11 +63,11 @@ def main():
                     print(f"Error: Missing required column in CSV: {e}")
                     return
 
-                for row in reader:
+                for i, row in enumerate(reader, 1):
                     playlist_name = row[playlist_name_index]
                     playlist_id = row[playlist_id_index]
 
-                    print(f"Fetching tracks for playlist: {playlist_name}")
+                    print(f"({i}/{total_playlists}) Fetching tracks for playlist: {playlist_name}")
 
                     try:
                         tracks = get_playlist_tracks(playlist_id)
@@ -85,7 +88,7 @@ def main():
                     except Exception as e:
                         print(f"An error occurred while processing playlist {playlist_name}: {e}")
 
-        print(f"Successfully created {output_csv_path}")
+        print(f"\nSuccessfully created {output_csv_path}")
 
     except FileNotFoundError:
         print(f"Error: Input file not found at {input_csv_path}")
